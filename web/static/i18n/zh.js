@@ -19,7 +19,7 @@ export default {
   totalCommits: "开发者 累计提交次数",
   totalCommitsCount: "开发者 提交总次数",
   totalCommitsChanged: "开发者 累计提交Changed",
-  totalCommitsChangedAll: '开发者 提交Changed 总次数',
+  totalCommitsChangedAll: '开发者 提交Changed 总数',
   commitsList: "提交清单",
   searchPlaceholder: "搜索作者/信息/Hash/Date",
   per: '每页显示',

@@ -59,7 +59,7 @@
     "cli:overtime-text-us": "node ./src/index.mjs --overtime --limit 50 --format text --out commits.txt --country US --work-start 10 --work-end 19 --lunch-start 12 --lunch-end 13",
     "cli:overtime-text-us-outdir": "node ./src/index.mjs --out-dir ../output --overtime --limit 50 --format text --out commits.txt --country US --work-start 10 --work-end 19 --lunch-start 12 --lunch-end 13",
     "cli:overtime-text-us-parent": "node ./src/index.mjs --out-parent --overtime --limit 50 --format text --out commits.txt --country US --work-start 10 --work-end 19 --lunch-start 12 --lunch-end 13",
-    "cli:serve": "node ./src/index.mjs serve",
+    "cli:serve": "node ./src/index.mjs serve --no-merges --numstat",
     "cli:text-demo": "node ./src/index.mjs export --format text --limit 5 ",
     "cli:text-demo-parent": "node ./src/index.mjs export --out-parent --format text --limit 5 ",
     "format": "prettier --write \"src/**/*.{js,mjs}\"",

@@ -2300,26 +2300,45 @@ function renderWeeklyRiskSummary(
   `
 }
 
+// 统一的加班日期归属算法（本地时区口径）：
+// - 晚间提交（endHour <= h < 24）归属当天
+// - 凌晨提交（h < cutoff 且 h < startHour）归属前一个自然日
+// 返回 { overtime, dayKey }；非加班时间返回 null
+function getOvertimeInfo(d, startHour, endHour, cutoff) {
+  const h = d.getHours()
+  let overtime = null
+  let dayKey = null
+  if (h >= endHour && h < 24) {
+    overtime = h - endHour
+    dayKey = getLocalDateKey(d)
+  } else if (h >= 0 && h < cutoff && h < startHour) {
+    overtime = 24 - endHour + h
+    const prev = new Date(
+      d.getFullYear(),
+      d.getMonth(),
+      d.getDate() - 1
+    )
+    dayKey = getLocalDateKey(prev)
+  }
+  if (overtime == null || !dayKey) return null
+  return { overtime, dayKey }
+}
+
+function getLocalDateKey(d) {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
 function computeAuthorDailyMaxOvertime(commits, startHour, endHour, cutoff) {
   const byAuthorDay = new Map()
   commits.forEach((c) => {
     const d = new Date(c.date)
     if (Number.isNaN(d.valueOf())) return
-    const h = d.getHours()
-    let overtime = null
-    let dayKey = null
-    if (h >= endHour && h < 24) {
-      overtime = h - endHour
-      dayKey = d.toISOString().slice(0, 10)
-    } else if (h >= 0 && h < cutoff && h < startHour) {
-      overtime = 24 - endHour + h
-      const cur = new Date(
-        Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
-      )
-      cur.setUTCDate(cur.getUTCDate() - 1)
-      dayKey = cur.toISOString().slice(0, 10)
-    }
-    if (overtime == null || !dayKey) return
+    const info = getOvertimeInfo(d, startHour, endHour, cutoff)
+    if (!info) return
+    const { overtime, dayKey } = info
     const author = c.author || 'unknown'
     if (!byAuthorDay.has(author)) byAuthorDay.set(author, new Map())
     const m = byAuthorDay.get(author)
@@ -3104,26 +3123,24 @@ function drawAuthorTotalOvertimeTrends(commits, stats) {
         if (a !== author) return false
         const d = new Date(c.date)
         if (Number.isNaN(d.valueOf())) return false
-        const h = d.getHours()
-        const isOT =
-          (h >= endHour && h < 24) || (h >= 0 && h < cutoff && h < startHour)
-        if (!isOT) return false
+        // 与图表聚合（buildAuthorTotalOvertimeDataset -> computeAuthorDailyMaxOvertime）
+        // 使用同一套加班归属算法，保证图上点位与抽屉明细一致
+        const info = getOvertimeInfo(d, startHour, endHour, cutoff)
+        if (!info) return false
+        const { dayKey } = info
 
-        if (type === 'daily') return d.toISOString().slice(0, 10) === label
+        if (type === 'daily') return dayKey === label
         if (type === 'weekly') {
           if (!label.includes('-W')) return false
           const [yy, ww] = label.split('-W')
           const range = getISOWeekRange(Number(yy), Number(ww))
-          const day = d.toISOString().slice(0, 10)
-          return day >= range.start && day <= range.end
+          return dayKey >= range.start && dayKey <= range.end
         }
         if (type === 'monthly') {
-          const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
-          return month === label
+          return dayKey.slice(0, 7) === label
         }
         // yearly
-        const year = String(d.getFullYear())
-        return year === label
+        return dayKey.slice(0, 4) === label
       })
 
       filteredCommits.sort((a, b) => new Date(a.date) - new Date(b.date))

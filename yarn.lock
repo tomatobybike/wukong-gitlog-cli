@@ -3212,7 +3212,7 @@ ora@9.3.0:
     stdin-discarder "^0.3.1"
     string-width "^8.1.0"
 
-os-locale@^8.0.0:
+os-locale@8.0.0:
   version "8.0.0"
   resolved "https://registry.npmjs.org/os-locale/-/os-locale-8.0.0.tgz#b22a286acf569f3c0aeac2c70505d60586e6e29c"
   integrity sha512-0hdyXRn0wSKMTHCo2CkPJdTKzIhg1Wb7DxJtkeD8M8rRXSwP2ZFRu4UiWBnkjPdRbL5X+AnUVXBE2SZOmkm3dg==

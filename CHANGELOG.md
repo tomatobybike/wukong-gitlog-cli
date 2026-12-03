@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.51](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.50...v1.0.51) (2026-12-03)
+
+
+### Features
+
+* 🎸 commands serve and overtime ([8ef48e7](https://github.com/tomatobybike/wukong-gitlog-cli/commit/8ef48e776036287069736bbd112226f8baab341c))
+* 🎸 serve and overtime ([cd2d481](https://github.com/tomatobybike/wukong-gitlog-cli/commit/cd2d481aea7a0c473152dd21c16881b02ed30586))
+
 ### [1.0.50](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.49...v1.0.50) (2026-12-03)
 
 ### [1.0.49](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.48...v1.0.49) (2026-12-03)

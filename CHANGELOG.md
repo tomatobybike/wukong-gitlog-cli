@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.49](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.48...v1.0.49) (2026-12-03)
+
+
+### Bug Fixes
+
+* 🐛 补充 yaml/semver/strip-ansi 运行时依赖 ([9d3b2f4](https://github.com/tomatobybike/wukong-gitlog-cli/commit/9d3b2f42b25601fc1cd33d9fa5c97ffbcdb4be62))
+
 ### [1.0.48](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.47...v1.0.48) (2026-11-29)
 
 ### [1.0.47](https://github.com/tomatobybike/wukong-gitlog-cli/compare/v1.0.46...v1.0.47) (2026-11-11)

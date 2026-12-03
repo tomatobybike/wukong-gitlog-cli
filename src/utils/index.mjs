@@ -1,2 +1,5 @@
-export { groupRecords, writeJSON, writeTextFile } from './file.mjs'
-export * from './output.mjs'
+import dayjs from 'dayjs'
+
+export const getCurrentTimestampSecond = () => {
+  return dayjs().format('YYYY-MM-DD HH:mm:ss')
+}

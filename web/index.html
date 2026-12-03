@@ -3,56 +3,91 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>wukong-gitlog-cli — Overtime Dashboard</title>
+    <title data-i18n="dashboardTitle">Wukong Gitlog 加班分析看板</title>
     <link rel="stylesheet" href="./static/style.css" />
+    <script>
+      window.__LANG__ = '__LANG__'
+    </script>
     <script src="./static/echarts.min.js"></script>
   </head>
   <body>
     <header>
-      <h1>Wukong Gitlog Overtime Dashboard</h1>
+      <h1 data-i18n="dashboardTitle"></h1>
+      <div id="samplingInfo" class="sampling-info"></div>
     </header>
-    <main>
+    <main id="main">
       <section id="chartsHalf">
         <div class="chart-card">
-          <h2>下班时间 vs 工作时间提交占比</h2>
+          <!-- <h2>下班时间 vs 工作时间提交占比</h2> -->
+          <h2 data-i18n="outsideVsInside"></h2>
+
           <div id="outsideVsInsideChart" class="echart"></div>
         </div>
         <div class="chart-card" id="kpiCard">
-          <h2>关键指标</h2>
+          <h2 data-i18n="kpi">关键指标</h2>
           <div id="kpiContent"></div>
         </div>
       </section>
       <section id="charts">
         <div class="chart-card">
-          <h2>每小时加班分布 (小时 -> 提交数)</h2>
-          <div id="hourlyOvertimeChart" data-title="每小时加班分布" class="echart"></div>
+          <h2 data-i18n="hourlyOvertime">每小时加班分布(小时 -> 提交数)</h2>
+          <div
+            id="hourlyOvertimeChart"
+            data-title="每小时加班分布"
+            class="echart"
+          ></div>
         </div>
 
         <div class="chart-card">
-          <h2>按日提交趋势（次数）</h2>
-          <div id="dailyTrendChart" data-title="按日提交趋势（次数）" class="echart"></div>
+          <h2 data-i18n="dailyTrend">按日提交趋势（次数）</h2>
+          <div
+            id="dailyTrendChart"
+            data-title="按日提交趋势（次数）"
+            class="echart"
+          ></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="dailyTrend">按日提交趋势（次数）</h2>
+          <div
+            id="dailyTrendChartDog"
+            data-title="按日提交趋势"
+            class="echart"
+          ></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="latestHourDaily">每日最晚提交时间（小时）</h2>
+          <div
+            id="latestHourDailyChart"
+            data-title="每日最晚提交时间（小时）"
+            class="echart"
+          ></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="dailySeverity">每日超过下班的小时数</h2>
+          <div
+            id="dailySeverityChart"
+            data-title="每日超过下班的小时数"
+            class="echart"
+          ></div>
         </div>
 
         <div class="chart-card">
-          <h2>每周趋势（加班占比）</h2>
-          <div id="weeklyTrendChart" data-title="每周趋势（加班占比）" class="echart"></div>
+          <h2 data-i18n="weeklyTrend">每周趋势（加班占比）</h2>
+          <div
+            id="weeklyTrendChart"
+            data-title="每周趋势（加班占比）"
+            class="echart"
+          ></div>
         </div>
         <div class="chart-card">
-          <h2>每月趋势（加班占比）</h2>
-          <div id="monthlyTrendChart" data-title="每月趋势（加班占比）" class="echart"></div>
+          <h2 data-i18n="monthlyTrend">每月趋势（加班占比）</h2>
+          <div
+            id="monthlyTrendChart"
+            data-title="每月趋势（加班占比）"
+            class="echart"
+          ></div>
         </div>
-        <div class="chart-card">
-          <h2>每日最晚提交时间（小时）</h2>
-          <div id="latestHourDailyChart" data-title="每日最晚提交时间（小时）" class="echart"></div>
-        </div>
-        <div class="chart-card">
-          <h2>每日超过下班的小时数</h2>
-          <div id="dailySeverityChart" data-title="每日超过下班的小时数" class="echart"></div>
-        </div>
-        <div class="chart-card">
-          <h2>按日提交趋势（次数）</h2>
-          <div id="dailyTrendChartDog" data-title="按日提交趋势"  class="echart"></div>
-        </div>
+
         <div class="chart-card">
           <div id="mostTiredDay"></div>
           <div id="mostTiredWeek"></div>
@@ -64,7 +99,7 @@
       </section>
 
       <div class="chart-card">
-        <h2>开发者 Changed 工作量趋势（行数）</h2>
+        <h2 data-i18n="authorChanges">开发者 Changed 工作量趋势（行数）</h2>
 
         <div id="tabs" class="tabs">
           <button data-type="daily" class="active">按日</button>
@@ -75,7 +110,17 @@
       </div>
 
       <div class="chart-card">
-        <h2>开发者 加班趋势（次数）</h2>
+        <h2 data-i18n="authorLatestOvertime">开发者 加班最晚趋势（小时）</h2>
+        <div class="tabs" id="tabsLatestOvertime">
+          <button data-type="daily" class="active">按日</button>
+          <button data-type="weekly">按周</button>
+          <button data-type="monthly">按月</button>
+        </div>
+        <div id="chartAuthorLatestOvertime" class="echart"></div>
+      </div>
+
+      <div class="chart-card">
+        <h2 data-i18n="authorOvertime">开发者 加班趋势（次数）</h2>
         <div class="tabs" id="tabsOvertime">
           <button data-type="daily" class="active">按日</button>
           <button data-type="weekly">按周</button>
@@ -84,32 +129,147 @@
         <div id="chartAuthorOvertime" class="echart"></div>
         <div id="weeklyRiskSummary" class="risk-summary-box"></div>
         <div id="monthlyRiskSummary" class="risk-summary-box"></div>
+        <div id="weeklyDurationRankSummary" class="risk-summary-box"></div>
         <div id="weeklyDurationRiskSummary" class="risk-summary-box"></div>
+        <div id="monthlyDurationRankSummary" class="risk-summary-box"></div>
         <div id="monthlyDurationRiskSummary" class="risk-summary-box"></div>
         <div id="rolling30DurationRiskSummary" class="risk-summary-box"></div>
       </div>
 
       <div class="chart-card">
-        <h2>开发者 加班最晚趋势（小时）</h2>
-        <div class="tabs" id="tabsLatestOvertime">
+        <h2 data-i18n="authorLunch">开发者 午休最晚提交（小时）</h2>
+        <div class="tabs" id="tabsLunch">
           <button data-type="daily" class="active">按日</button>
           <button data-type="weekly">按周</button>
           <button data-type="monthly">按月</button>
         </div>
-        <div id="chartAuthorLatestOvertime" class="echart"></div>
-        <div id="latestRiskSummary" class="risk-summary-box"></div>
-        <div id="latestMonthlyRiskSummary" class="risk-summary-box"></div>
+        <div id="chartAuthorLunch" class="echart"></div>
+        <div id="lunchWeeklyRankSummary" class="risk-summary-box"></div>
+        <div id="lunchWeeklyRiskSummary" class="risk-summary-box"></div>
+        <div id="lunchMonthlyRankSummary" class="risk-summary-box"></div>
+        <div id="lunchMonthlyRiskSummary" class="risk-summary-box"></div>
       </div>
 
+      <!-- 午休 分析 -->
+      <div class="chart-card">
+        <h2 data-i18n="totalLunchTime">开发者 累计午休工作时长</h2>
+        <div class="tabs" id="tabsTotalLunchTime">
+          <button data-type="daily" class="active">按日</button>
+          <button data-type="weekly">按周</button>
+          <button data-type="monthly">按月</button>
+          <button data-type="yearly">按年</button>
+        </div>
+        <div id="chartAuthorTotalLunchTime" class="echart"></div>
+      </div>
+
+      <section class="chartsHalf">
+        <div class="chart-card">
+          <h2 data-i18n="totalLunchTime">开发者 午休工作总时长</h2>
+          <div id="authorTotalLunchTimeRank" class="rank-list"></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="totalLunchTimeAll">开发者 午休工作总时长</h2>
+          <div id="authorTotalLunchTimeRankSummary" style="height: 600px"></div>
+        </div>
+      </section>
+      <!-- 午休 分析 End -->
+
+      <div class="chart-card">
+        <h2 data-i18n="totalOvertime">开发者 累计加班时长</h2>
+        <div class="tabs" id="tabsTotalOvertime">
+          <button data-type="daily" class="active">按日</button>
+          <button data-type="weekly">按周</button>
+          <button data-type="monthly">按月</button>
+          <button data-type="yearly">按年</button>
+        </div>
+        <div id="chartAuthorTotalOvertime" class="echart"></div>
+      </div>
+
+      <section class="chartsHalf">
+        <div class="chart-card">
+          <h2 data-i18n="totalOvertimeAll">开发者 加班总时长</h2>
+          <div id="authorTotalOvertimeRank" class="rank-list"></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="totalOvertimeAll">开发者 加班总时长</h2>
+          <div id="authorTotalOvertimeRankSummary" style="height: 600px"></div>
+        </div>
+      </section>
+
+      <!-- 开发者 累计提交次数 -->
+      <div class="chart-card">
+        <h2 data-i18n="totalCommits">开发者 累计提交次数</h2>
+        <div class="tabs" id="tabsTotalCommits">
+          <button data-type="daily" class="active">按日</button>
+          <button data-type="weekly">按周</button>
+          <button data-type="monthly">按月</button>
+          <button data-type="yearly">按年</button>
+        </div>
+        <div id="chartAuthorTotalCommits" class="echart"></div>
+      </div>
+
+      <section class="chartsHalf">
+        <div class="chart-card">
+          <h2 data-i18n="totalCommitsCount">开发者 提交总次数</h2>
+          <div id="authorTotalCommitsRank" class="rank-list"></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="totalCommitsCount">开发者 提交总次数</h2>
+          <div id="authorTotalCommitsRankSummary" style="height: 600px"></div>
+        </div>
+      </section>
+      <!-- 开发者 累计提交次数 End -->
+
+      <!-- 开发者 累计提交Changed -->
+      <div class="chart-card" id="totalCommitsChangedCard">
+        <h2 data-i18n="totalCommitsChanged">开发者 累计提交Changed</h2>
+        <div class="tabs" id="tabsTotalCommitsChanged">
+          <button data-type="daily" class="active">按日</button>
+          <button data-type="weekly">按周</button>
+          <button data-type="monthly">按月</button>
+          <button data-type="yearly">按年</button>
+        </div>
+        <div id="chartAuthorTotalCommitsChanged" class="echart"></div>
+      </div>
+
+      <section class="chartsHalf" id="totalCommitsChangedRankSection">
+        <div class="chart-card">
+          <h2 data-i18n="totalCommitsChangedAll">开发者 提交Changed 总数</h2>
+          <div id="authorTotalCommitsChangedRank" class="rank-list"></div>
+        </div>
+        <div class="chart-card">
+          <h2 data-i18n="totalCommitsChangedAll">开发者 提交Changed 总数</h2>
+          <div
+            id="authorTotalCommitsChangedRankSummary"
+            style="height: 600px"
+          ></div>
+        </div>
+      </section>
+      <!-- 开发者 累计提交Changed End -->
+
+      <!-- <div class="chart-card">
+        <h2>开发者 加班总时长</h2>
+        <div class="box-flex">
+          <div id="authorTotalOvertimeRank" class="rank-list"></div>
+          <div id="authorTotalOvertimeRankSummary"></div>
+        </div>
+      </div> -->
+
       <section class="table-card">
-        <h2>提交清单</h2>
+        <h2 data-i18n="commitsList">提交清单</h2>
         <div id="tableControls">
           <input
             id="searchInput"
             type="search"
             placeholder="搜索作者/信息/Hash/Date"
+            data-i18n-placeholder="searchPlaceholder"
+
           />
-          <label for="pageSize">每页显示</label>
+          <input type="date" id="startDate" />
+          <span>~</span>
+          <input type="date" id="endDate" />
+          <button id="clearDate" data-i18n="clear">清除</button>
+          <label for="pageSize" data-i18n="per">每页显示</label>
           <select id="pageSize">
             <option value="10">10</option>
             <option value="20">20</option>
@@ -118,20 +278,21 @@
           </select>
           <label id="commitsTotal"></label>
           <div class="pager">
-            <button id="prevPage">上一页</button>
+            <button id="prevPage" data-i18n="prevPage">上一页</button>
             <span id="pageInfo"></span>
-            <button id="nextPage">下一页</button>
+            <button id="nextPage" data-i18n="nextPage">下一页</button>
           </div>
         </div>
         <table id="commitsTable">
           <thead>
             <tr>
-              <th>Hash</th>
+              <th class="hash">Hash</th>
               <th>Author</th>
-              <th>Email</th>
+              <th class="email">Email</th>
               <th>Date</th>
               <th>Message</th>
-              <th>Changed</th>
+              <th class="cherryPick">CherryPick</th>
+              <th id="thChanged">Changed</th>
             </tr>
           </thead>
           <tbody></tbody>

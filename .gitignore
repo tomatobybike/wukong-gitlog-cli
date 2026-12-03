@@ -19,6 +19,7 @@ yarn-error.log*
 .env.*.local
 
 # Editor directories and files
+.codebuddy
 .vscode/
 .idea/
 *.suo
@@ -31,8 +32,9 @@ yarn-error.log*
 .DS_Store
 
 # Dependency directories
-output/
+/output/
 output-wukong/
+output-hello/
 dist/
 build/
 backup
@@ -47,9 +49,19 @@ lint-staged.config.js
 md-structure.config.json
 md-structure.config
 STRUCTURE.md
+md-structure.config.json
 
 profile.json
 trace.json
+.wukonggitlogrc.js
 
 # Miscellaneous
 *.tgz
+
+# Wukong GitLog Reports
+
+# Wukong GitLog Config
+.wukonggitlogrc.mjs
+.wukonggitlogrc.yml
+.wukonggitlogrc.yaml
+.wukonggitlogrc.json

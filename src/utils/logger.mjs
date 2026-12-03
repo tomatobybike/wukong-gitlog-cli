@@ -34,15 +34,6 @@ if (!process.stdout.isTTY || chalk.level === 0) {
 let cachedDay = ''
 let cachedPath = ''
 
-// // 彩色前缀
-// const prefix = {
-//   info: chalk.cyan('ℹ'),
-//   success: chalk.green('✔'),
-//   error: chalk.red('✖'),
-//   warn: chalk.yellow('⚠'),
-//   debug: chalk.gray('➤')
-// }
-
 // 🔧 1. 修改 prefix：只保留 emoji，不带颜色
 const prefix = {
   info: e('➤', '[i]'),
@@ -89,6 +80,20 @@ const getLogFilePath = () => {
   return cachedPath
 }
 
+// 格式化参数为字符串
+const formatArgs = (args) => {
+  return args.map(arg => {
+    if (typeof arg === 'object' && arg !== null) {
+      try {
+        return JSON.stringify(arg, null, 2)
+      } catch (err) {
+        return String(arg)
+      }
+    }
+    return String(arg)
+  }).join(' ')
+}
+
 // 写入日志（同步 + 追加）
 const writeToFile = (level, msg, newline) => {
   const logPath = getLogFilePath()
@@ -105,6 +110,8 @@ const writeToFile = (level, msg, newline) => {
 function createLogger(level, colorFn, outFn = console.log) {
   return (...args) => {
     let options = {}
+
+    // 检查最后一个参数是否是选项对象
     if (
       args.length &&
       typeof args[args.length - 1] === 'object' &&
@@ -114,22 +121,26 @@ function createLogger(level, colorFn, outFn = console.log) {
       options = args.pop()
     }
 
-    const msg = args
-      .map((arg) =>
-        typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
-      )
-      .join(' ')
+    // 处理剩余的参数
+    const formattedArgs = formatArgs(args)
+    const displayMsg = args.length === 1 && typeof args[0] === 'string'
+      ? args[0]
+      : formattedArgs
 
     // 🔧 2. 修改拼接方式，colorFn 统一处理 prefix + msg
-    const line = `${shortTimestamp()} ${colorFn(`${prefix[level]} ${msg}`)}`
+    const timestamp = shortTimestamp()
+    const prefixStr = prefix[level]
 
     if (options.newline) {
       outFn('')
     }
-    outFn(line)
 
+    // 输出到控制台，保留参数的原格式
+    outFn(timestamp, colorFn(prefixStr), ...args)
+
+    // 写入文件时使用格式化的字符串
     if (options.write) {
-      writeToFile(level, msg, options.newline)
+      writeToFile(level, displayMsg, options.newline)
     }
   }
 }

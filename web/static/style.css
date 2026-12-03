@@ -28,14 +28,27 @@ header h1 {
   font-weight: 500;
 }
 
+/* 采样信息（显示在 header 旁边） */
+.sampling-info {
+  margin-left: 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+  opacity: 0.95;
+}
+.sampling {
+  color: #00a76f;
+}
+
 /* 主体布局 -------------------------------------------------- */
 main {
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  max-width: 1280px;
+  /* max-width: 1280px; */
   margin: 20px auto;
+  overflow-x: hidden;
 }
 
 /* 卡片基础样式（MUI Paper） ----------------------------- */
@@ -58,10 +71,24 @@ main {
 /* 图表网格 -------------------------------------------------- */
 #charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(640px, 1fr));
-  gap: 16px;
+  /* 移动端默认：单列，防止溢出 */
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 16px;
 }
-#chartsHalf {
+
+@media (min-width: 768px) {
+  #charts {
+    /* 桌面端：最小宽度 640px，自动填充 */
+    grid-template-columns: repeat(auto-fit, minmax(640px, 1fr));
+  }
+}
+/* 让核心趋势图始终占据整行，无论分几列 */
+.full-width-chart {
+  grid-column: 1 / -1;
+}
+#chartsHalf,
+.chartsHalf {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 16px;
@@ -76,6 +103,8 @@ main {
   width: 100%;
   height: 340px;
 }
+
+
 
 /* 表格 -------------------------------------------------- */
 table {
@@ -95,6 +124,18 @@ th {
 td {
   padding: 10px 8px;
   border-bottom: 1px solid #eee;
+}
+
+@media screen and (max-width: 799px) {
+  .hash {
+    display: none;
+  }
+  .email {
+    display: none;
+  }
+  .cherryPick {
+    display: none;
+  }
 }
 
 /* 分页、搜索栏 -------------------------------------------------- */
@@ -138,6 +179,45 @@ td {
   border-color: #1976d2;
   box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
   outline: none;
+}
+#tableControls input[type='date'] {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  font-size: 13px;
+  color: #111827;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#tableControls input[type='date']:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+  outline: none;
+}
+/* 清除日期按钮 ------------------------------------------ */
+#clearDate {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b; /* slate-500 */
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+#clearDate:hover {
+  color: #ef4444; /* red-500 */
+  background: rgba(239, 68, 68, 0.08);
+}
+
+#clearDate:active {
+  background: rgba(239, 68, 68, 0.16);
 }
 
 /* 按钮 — MUI Button 风格 */
@@ -335,8 +415,9 @@ td {
 }
 
 .sidebar-item-header .time {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 }
 
 .sidebar-item-message {
@@ -382,6 +463,38 @@ td {
   box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
 }
 
+/* 开发者累计加班排名（小圆点样式） --------------------------- */
+.rank-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+}
+.rank-list .rank-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+}
+.rank-list .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  /* flex: 0 0 12px; */
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.03) inset;
+}
+.rank-list .author {
+  flex: 1;
+}
+.rank-list .hours {
+  color: #666;
+  font-weight: 600;
+}
+
 /* 风险总结卡片 ---------------------------------------------- */
 /* 风险总结卡片 — MUI风格 ---------------------------------------------- */
 .risk-summary {
@@ -394,8 +507,9 @@ td {
   border: 1px solid rgba(244, 199, 199, 0.9);
 
   /* MUI 风格的柔和阴影 */
-  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.08),
-              0px 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0px 3px 6px rgba(0, 0, 0, 0.08),
+    0px 1px 2px rgba(0, 0, 0, 0.04);
 
   color: #b71c1c; /* 比 #991b1b 更接近 MUI error.dark */
   font-size: 14px;
@@ -421,7 +535,39 @@ td {
   margin-bottom: 6px;
 }
 
-
+.box-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.date {
+  display: flex;
+  width: 120px;
+}
+.long-txt{
+  /* overflow: hidden;
+  text-overflow: ellipsis; */
+  word-break: break-all;
+  /* 或 */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.tooltip-box{
+  width:500px;
+}
+.long-txt-break-all{
+  word-break: break-all;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 300px;
+}
+@media (min-width: 768px) {
+  .long-txt-break-all{
+    max-width: 500px;
+  }
+}
 /* 底部 -------------------------------------------------- */
 footer {
   text-align: center;

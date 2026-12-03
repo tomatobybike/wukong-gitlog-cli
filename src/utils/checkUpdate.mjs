@@ -61,7 +61,7 @@ export async function checkUpdateWithPatch({
   force = false
 } = {}) {
   const online = await isOnline()
-  // console.log('online', online)
+  console.log('online', online)
   if (!online) return null
   const now = Date.now()
   const CACHE_FILE = getCacheFile(pkg)
@@ -84,6 +84,11 @@ export async function checkUpdateWithPatch({
     // console.log('无法获取最新版本')
     return null
   }
+
+  if (!semver.valid(pkg.version) || !semver.valid(latest)) {
+  return null
+}
+
 
   if (semver.lt(pkg.version, latest)) {
     // 构造 update 对象，兼容 update-notifier

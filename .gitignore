@@ -55,6 +55,9 @@ profile.json
 trace.json
 .wukonggitlogrc.js
 
+# Release pending state
+.release-pending.json
+
 # Miscellaneous
 *.tgz
 

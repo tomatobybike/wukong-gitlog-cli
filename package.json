@@ -71,11 +71,12 @@
     "prettierall": "npx prettier --write 'src/**/*.{js,jsx}'",
     "push:tags": "git push origin main --follow-tags",
     "prerelease": "yarn lint",
-    "release": "yarn check:npm:login && yarn release:patch && npm publish && yarn push:tags",
+    "release": "node scripts/release.mjs patch",
+    "release:retry": "node scripts/release.mjs retry",
     "release:rollback": "git reset --hard HEAD~1 && git tag -d $(git tag --points-at HEAD~1)",
-    "release:major": "yarn lint && standard-version --release-as major",
-    "release:minor": "yarn lint && standard-version --release-as minor",
-    "release:patch": "yarn lint && standard-version --release-as patch",
+    "release:major": "node scripts/release.mjs major",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:patch": "node scripts/release.mjs patch",
     "sort": "sort-package-json"
   },
   "husky": {
